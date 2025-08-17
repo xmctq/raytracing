@@ -160,7 +160,7 @@ pub fn unit_vector(v: Vec3) -> Vec3 {
     v / v.length()
 }
 
-// Reject method to find a valid point inside a sphere
+// Reject method to find a valid point inside a sphere (we did it for diffuse materials)
 pub fn random_in_unit_sphere() -> Vec3 {
     loop {
         let p = Vec3::random_range(-1.0, 1.0);
