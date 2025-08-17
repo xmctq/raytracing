@@ -37,8 +37,10 @@ fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32) -> Color {
     }
 
     let mut rec = HitRecord::new();
-    if world.hit(r, 0.0, common::INFINITY, &mut rec) {
-        let direction = rec.normal + vec3::random_in_unit_sphere();
+
+    // The 0.001 fix an issue - Shadow acne happens because when a reflected ray starts exactly on the surface of an object, floating-point errors can make it think it immediately hits the same surface again. This causes tiny dark artifacts (“acne”) in the shadows.
+    if world.hit(r, 0.001, common::INFINITY, &mut rec) {
+        let direction = rec.normal + vec3::random_unit_vector();
         return 0.5 * ray_color(&Ray::new(rec.p, direction), world, depth - 1);
     }
     // Gradient background

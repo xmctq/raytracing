@@ -171,3 +171,8 @@ pub fn random_in_unit_sphere() -> Vec3 {
         return p;
     }
 }
+
+// Takes a random point inside the sphere, then normalizes it to length 1 → now it lies on the surface of the unit sphere. this gives a true Lambertian distribution
+pub fn random_unit_vector() -> Vec3 {
+    unit_vector(random_in_unit_sphere())
+}
