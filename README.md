@@ -1,3 +1,12 @@
+
+https://the-ray-tracing-road-to-rust.vercel.app/
+
+https://www.rustadventure.dev/i-spent-one-week-learning-raytracing-should-you
+
+https://raytracing.github.io/books/RayTracingTheNextWeek.html
+
+
+
 Hello! For now this is a tasks list. 
 
 # Ray Tracer Project Checklist
@@ -6,33 +15,33 @@ Hello! For now this is a tasks list.
 
 ### 1. Project Setup
 - [✓] Set up Rust project structure with Cargo
-- [ ] Research ray tracing fundamentals and algorithms
-- [ ] Plan project architecture and module structure
+- [✓] Research ray tracing fundamentals and algorithms
+- [✓] Plan project architecture and module structure
 
 ### 2. Basic Ray Tracing Engine
-- [ ] Implement basic ray structure (origin, direction)
-- [ ] Create camera/viewport system
+- [✓] Implement basic ray structure (origin, direction)
+- [✓] Create camera/viewport system
 - [ ] Implement ray-object intersection detection
-- [ ] Set up coordinate system and transformations
+- [✓] Set up coordinate system and transformations
 
 ### 3. Geometric Objects Implementation
-- [ ] **Sphere**: Implement ray-sphere intersection math
+- [✓] **Sphere**: Implement ray-sphere intersection math
 - [ ] **Cube**: Implement ray-cube intersection detection
 - [ ] **Flat Plane**: Implement ray-plane intersection
 - [ ] **Cylinder**: Implement ray-cylinder intersection math
 - [ ] Test each object individually for correct intersections
 
 ### 4. Object Positioning System
-- [ ] Implement object translation (moving objects to specific coordinates)
-- [ ] Test sphere positioning (e.g., center at point (1,1,1))
-- [ ] Verify all objects can be positioned anywhere in 3D space
+- [✓] Implement object translation (moving objects to specific coordinates)
+- [✓] Test sphere positioning (e.g., center at point (1,1,1))
+- [✓] Verify all objects can be positioned anywhere in 3D space
 - [ ] Implement object rotation capabilities
 
 ### 5. Camera System
-- [ ] Implement camera positioning in 3D space
-- [ ] Add camera orientation/direction controls
+- [✓] Implement camera positioning in 3D space
+- [✓] Add camera orientation/direction controls
 - [ ] Implement field of view settings
-- [ ] Test rendering same scene from different angles
+- [✓] Test rendering same scene from different angles
 
 ### 6. Lighting System
 - [ ] Implement basic light source (point light)
