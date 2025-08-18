@@ -1,8 +1,5 @@
-use crate::hittable::{Hittable, HitRecord};
-use crate::color::Color;
-use crate::vec3;
-use crate::vec3::{Point3, Vec3};
-use crate::common;
+use crate::rendering::color::Color;
+use crate::core::{vec3::{Point3, Vec3, self as vec3}, hittable::{Hittable, HitRecord}, common};
  
 #[derive(Default)]
 pub struct Ray {

@@ -1,6 +1,4 @@
-use crate::common;
-use crate::ray::Ray;
-use crate::vec3::{self, Point3, Vec3};
+use crate::core::{vec3::{Point3, Vec3, self as vec3}, ray::Ray, common};
 
 pub struct Camera {
     origin: Point3,

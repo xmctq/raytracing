@@ -1,9 +1,7 @@
 use std::rc::Rc;
 
-use crate::hittable::{HitRecord, Hittable};
-use crate::ray::Ray;
-use crate::vec3::{self, Point3};
-use crate::material::Material;
+use crate::core::{hittable::{HitRecord, Hittable}, ray::Ray, vec3::{self, Point3}};
+use crate::shapes::material::Material;
  
 pub struct Sphere {
     center: Point3,

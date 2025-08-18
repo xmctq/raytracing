@@ -1,31 +1,21 @@
-mod camera;
-mod color;
-mod common;
-mod hittable;
-mod hittable_list;
-mod material;
-mod ray;
-mod sphere;
-mod vec3;
+mod core;
+mod rendering;
+mod shapes;
 
 use std::io;
 use std::rc::Rc;
 
-use camera::Camera;
-use color::Color;
-use hittable_list::HittableList;
-use material::{Lambertian, Metal, Dielectric};
-use ray::{ray_color};
-use sphere::Sphere;
-use vec3::Point3;
+use core::{common, vec3::Point3, hittable::HittableList, ray::ray_color};
+use shapes::{material::{Lambertian, Metal, Dielectric}, sphere::Sphere};
+use rendering::{camera::Camera, color::{self, Color}};
 
 fn main() {
     // Image
-    const ASPECT_RATIO: f64 = 3.0 / 2.0;
-    const IMAGE_WIDTH: i32 = 1200;
+    const ASPECT_RATIO: f64 = 16.0 / 9.0;
+    const IMAGE_WIDTH: i32 = 400;
     const IMAGE_HEIGHT: i32 = (IMAGE_WIDTH as f64 / ASPECT_RATIO) as i32;
-    const SAMPLES_PER_PIXEL: i32 = 500;
-    const MAX_DEPTH: i32 = 50;
+    const SAMPLES_PER_PIXEL: i32 = 20; // Number of rays per pixel for anti-aliasing.
+    const MAX_DEPTH: i32 = 10; // Maximum number of bounces per ray (reflections, refractions).
 
     // World
 
@@ -67,6 +57,9 @@ fn main() {
     }
     eprint!("\nDone.\n");
 }
+
+
+// -------------------------------------------------------------------------------------------------------------------
 
 fn scene1() -> HittableList {
     let mut world = HittableList::new();
