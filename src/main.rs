@@ -18,7 +18,7 @@ use hittable_list::HittableList;
 use material::{Lambertian, Metal, Dielectric};
 use ray::Ray;
 use sphere::Sphere;
-use vec3::Point3;
+use vec3::{Point3, Vec3};
 
 fn hit_sphere(center: Point3, radius: f64, r: &Ray) -> f64 {
     let oc = r.orgin() - center;
@@ -70,16 +70,18 @@ fn main() {
     const MAX_DEPTH: i32 = 50;
 
     // World
+
     let mut world = HittableList::new();
 
-    let material_ground = Rc::new(Lambertian::new(Color::new(0.8, 0.8, 0.0))); // rgb color
+    // Materials
+    let material_ground = Rc::new(Lambertian::new(Color::new(0.8, 0.8, 0.0)));
     let material_center = Rc::new(Lambertian::new(Color::new(0.1, 0.2, 0.5)));
     let material_left = Rc::new(Dielectric::new(1.5));
     let material_right = Rc::new(Metal::new(Color::new(0.8, 0.6, 0.2), 0.0));
-    
+
     world.add(Box::new(Sphere::new(
-        Point3::new(0.0, -100.5, -1.0), // Position of the sphere (x, y, z)
-        100.0,                          // Radius of the sphere (size)
+        Point3::new(0.0, -100.5, -1.0),
+        100.0,
         material_ground,
     )));
     world.add(Box::new(Sphere::new(
@@ -92,11 +94,11 @@ fn main() {
         0.5,
         material_left.clone(),
     )));
-    
+
     // To make a bubble like effect or a hollow glass sphere, we can use a negative radius
     world.add(Box::new(Sphere::new(
         Point3::new(-1.0, 0.0, -1.0),
-        -0.4,
+        -0.45,
         material_left,
     )));
     world.add(Box::new(Sphere::new(
@@ -106,7 +108,13 @@ fn main() {
     )));
 
     // Camera
-    let cam = Camera::new();
+    let cam = Camera::new(
+        Point3::new(-2.0, 2.0, 1.0), 
+        Point3::new(0.0, 0.0, -1.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        60.0, 
+        ASPECT_RATIO,
+    );
 
     // Render
     print!("P3\n{} {}\n255\n", IMAGE_WIDTH, IMAGE_HEIGHT);
