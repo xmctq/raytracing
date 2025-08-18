@@ -108,12 +108,20 @@ fn main() {
     )));
 
     // Camera
+    let lookfrom = Point3::new(3.0, 3.0, 2.0);
+    let lookat = Point3::new(0.0, 0.0, -1.0);
+    let vup = Point3::new(0.0, 1.0, 0.0);
+    let dist_to_focus = (lookfrom - lookat).length(); // distance between camera and target
+    let aperture = 2.0; // big lens = noticeable blur
+ 
     let cam = Camera::new(
-        Point3::new(-2.0, 2.0, 1.0), 
-        Point3::new(0.0, 0.0, -1.0),
-        Vec3::new(0.0, 1.0, 0.0),
-        60.0, 
+        lookfrom,
+        lookat,
+        vup,
+        20.0,
         ASPECT_RATIO,
+        aperture,
+        dist_to_focus,
     );
 
     // Render
