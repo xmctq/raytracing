@@ -60,3 +60,54 @@ impl Camera {
         )
     }
 }
+
+pub fn get_camera_view(view_type: &str, aspect_ratio: f64) -> Camera {
+    let dist_to_focus = 10.0;
+    let aperture = 0.1;
+    let vfov = 20.0;
+
+    match view_type {
+        "top" => {
+            let lookfrom = Point3::new(0.0, 8.0, 0.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
+            let vup = Point3::new(0.0, 0.0, 1.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        "bottom" => {
+            let lookfrom = Point3::new(0.0, -8.0, 0.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
+            let vup = Point3::new(0.0, 0.0, -1.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        "left" => {
+            let lookfrom = Point3::new(-8.0, 3.0, 0.0);
+            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let vup = Point3::new(0.0, 1.0, 0.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        "right" => {
+            let lookfrom = Point3::new(8.0, 3.0, 0.0);
+            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let vup = Point3::new(0.0, 1.0, 0.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        "front" => {
+            let lookfrom = Point3::new(0.0, 3.0, 8.0);
+            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let vup = Point3::new(0.0, 1.0, 0.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        "back" => {
+            let lookfrom = Point3::new(0.0, 3.0, -8.0);
+            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let vup = Point3::new(0.0, 1.0, 0.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        },
+        _ => {
+            let lookfrom = Point3::new(0.0, 8.0, 0.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
+            let vup = Point3::new(0.0, 0.0, 1.0);
+            Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
+        }
+    }
+}
