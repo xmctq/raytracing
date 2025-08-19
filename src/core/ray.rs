@@ -36,19 +36,19 @@ pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32) -> Color {
 
     let mut rec = HitRecord::new();
 
-    // The 0.001 fix an issue - Shadow acne happens because when a reflected ray starts exactly on the surface of an object, floating-point errors can make it think it immediately hits the same surface again. This causes tiny dark artifacts (“acne”) in the shadows.
+    // The 0.001 fix an issue - Shadow acne happens because when a reflected ray starts exactly on the surface of an object, floating-point errors can make it think it immediately hits the same surface again. This causes tiny dark artifacts ("acne") in the shadows.
     if world.hit(r, 0.001, common::INFINITY, &mut rec) {
+        let material = rec.mat.as_ref().unwrap();
+        
+        // Check if material emits light
+        let emitted = material.emitted();
+        
         let mut attenuation = Color::default();
         let mut scattered = Ray::default();
-        if rec
-            .mat
-            .as_ref()
-            .unwrap()
-            .scatter(r, &rec, &mut attenuation, &mut scattered)
-        {
-            return attenuation * ray_color(&scattered, world, depth - 1);
+        if material.scatter(r, &rec, &mut attenuation, &mut scattered) {
+            return emitted + attenuation * ray_color(&scattered, world, depth - 1);
         }
-        return Color::new(0.0, 0.0, 0.0);
+        return emitted; // If it doesn't scatter, just return emitted light
     }
     // Gradient background
     let unit_direction = vec3::unit_vector(r.direction());

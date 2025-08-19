@@ -1,7 +1,7 @@
 use std::fmt::{Display, Formatter, Result};
 use std::ops::{Add, AddAssign, Div, DivAssign, Index, IndexMut, Mul, MulAssign, Neg, Sub};
  
-use crate::common;
+use crate::core::common;
 
 #[derive(Copy, Clone, Default)]
 pub struct Vec3 {

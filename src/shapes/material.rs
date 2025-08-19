@@ -6,9 +6,13 @@ pub trait Material {
         &self,
         r_in: &Ray,
         rec: &HitRecord,
-        attenuation: &mut Color, // tells how much the ray’s color should be dimmed
+        attenuation: &mut Color, // tells how much the ray's color should be dimmed
         scattered: &mut Ray,
     ) -> bool;
+
+    fn emitted(&self) -> Color {
+        Color::new(0.0, 0.0, 0.0) // Default: no light emission
+    }
 }
 
 // ------------------------------------------Lambertian------------------------------------------
@@ -134,5 +138,38 @@ impl Material for Dielectric {
         *attenuation = Color::new(1.0, 1.0, 1.0);
         *scattered = Ray::new(rec.p, direction);
         true
+    }
+}
+
+// ------------------------------------------Emissive------------------------------------------
+// Material that emits light (like a lamp or glowing object)
+
+pub struct Emissive {
+    emit_color: Color,
+    intensity: f64,
+}
+
+impl Emissive {
+    pub fn new(color: Color, intensity: f64) -> Emissive {
+        Emissive {
+            emit_color: color,
+            intensity,
+        }
+    }
+}
+
+impl Material for Emissive {
+    fn scatter(
+        &self,
+        _r_in: &Ray,
+        _rec: &HitRecord,
+        _attenuation: &mut Color,
+        _scattered: &mut Ray,
+    ) -> bool {
+        false // Emissive materials don't scatter light, they emit it
+    }
+
+    fn emitted(&self) -> Color {
+        self.emit_color * self.intensity
     }
 }

@@ -1,0 +1,102 @@
+warning: unused import: `camera::get_camera_view`
+  --> src\main.rs:10:5
+   |
+10 |     camera::get_camera_view,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: function `get_camera_view` is never used
+  --> src\rendering\camera.rs:64:8
+   |
+64 | pub fn get_camera_view(view_type: &str, aspect_ratio: f64) -> Camera {
+   |        ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `scene_sphere_only` is never used
+  --> src\scenes.rs:19:8
+   |
+19 | pub fn scene_sphere_only() -> HittableList {
+   |        ^^^^^^^^^^^^^^^^^
+
+warning: function `scene_plane_and_cube_dim` is never used
+  --> src\scenes.rs:50:8
+   |
+50 | pub fn scene_plane_and_cube_dim() -> HittableList {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `scene_all_objects` is never used
+  --> src\scenes.rs:81:8
+   |
+81 | pub fn scene_all_objects() -> HittableList {
+   |        ^^^^^^^^^^^^^^^^^
+
+warning: function `scene_all_objects_different_angle` is never used
+   --> src\scenes.rs:130:8
+    |
+130 | pub fn scene_all_objects_different_angle() -> HittableList {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `scene_complex` is never used
+   --> src\scenes.rs:140:8
+    |
+140 | pub fn scene_complex() -> HittableList {
+    |        ^^^^^^^^^^^^^
+
+warning: function `scene_with_shapes` is never used
+   --> src\scenes.rs:270:8
+    |
+270 | pub fn scene_with_shapes() -> HittableList {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: associated functions `new` and `from_center_size` are never used
+  --> src\shapes\cube.rs:13:12
+   |
+12 | impl Cube {
+   | --------- associated functions in this implementation
+13 |     pub fn new(min: Point3, max: Point3, m: Rc<dyn Material>) -> Cube {
+   |            ^^^
+...
+17 |     pub fn from_center_size(center: Point3, size: f64, m: Rc<dyn Material>) -> Cube {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: associated functions `new` and `new_y_axis` are never used
+  --> src\shapes\cylinder.rs:15:12
+   |
+14 | impl Cylinder {
+   | ------------- associated functions in this implementation
+15 |     pub fn new(center: Point3, radius: f64, height: f64, axis: Vec3, m: Rc<dyn Material>) -> Cylinder {
+   |            ^^^
+...
+25 |     pub fn new_y_axis(center: Point3, radius: f64, height: f64, m: Rc<dyn Material>) -> Cylinder {
+   |            ^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src\shapes\material.rs:153:12
+    |
+152 | impl Emissive {
+    | ------------- associated function in this implementation
+153 |     pub fn new(color: Color, intensity: f64) -> Emissive {
+    |            ^^^
+
+warning: associated function `new` is never used
+  --> src\shapes\plane.rs:13:12
+   |
+12 | impl Plane {
+   | ---------- associated function in this implementation
+13 |     pub fn new(point: Point3, normal: Vec3, m: Rc<dyn Material>) -> Plane {
+   |            ^^^
+
+warning: associated function `new` is never used
+  --> src\shapes\quad.rs:15:12
+   |
+14 | impl Quad {
+   | --------- associated function in this implementation
+15 |     pub fn new(q: Point3, u: Vec3, v: Vec3, m: Rc<dyn Material>) -> Quad {
+   |            ^^^
+
+warning: `rt` (bin "rt") generated 13 warnings (run `cargo fix --bin "rt"` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running `target\debug\rt.exe`
+Scanlines remaining: 224 Scanlines remaining: 223 Scanlines remaining: 222 Scanlines remaining: 221 Scanlines remaining: 220 Scanlines remaining: 219 Scanlines remaining: 218 Scanlines remaining: 217 Scanlines remaining: 216 Scanlines remaining: 215 Scanlines remaining: 214 Scanlines remaining: 213 Scanlines remaining: 212 Scanlines remaining: 211 Scanlines remaining: 210 Scanlines remaining: 209 Scanlines remaining: 208 Scanlines remaining: 207 Scanlines remaining: 206 Scanlines remaining: 205 Scanlines remaining: 204 Scanlines remaining: 203 Scanlines remaining: 202 Scanlines remaining: 201 Scanlines remaining: 200 Scanlines remaining: 199 Scanlines remaining: 198 Scanlines remaining: 197 Scanlines remaining: 196 Scanlines remaining: 195 Scanlines remaining: 194 Scanlines remaining: 193 Scanlines remaining: 192 Scanlines remaining: 191 Scanlines remaining: 190 Scanlines remaining: 189 Scanlines remaining: 188 Scanlines remaining: 187 Scanlines remaining: 186 Scanlines remaining: 185 Scanlines remaining: 184 Scanlines remaining: 183 Scanlines remaining: 182 Scanlines remaining: 181 Scanlines remaining: 180 Scanlines remaining: 179 Scanlines remaining: 178 Scanlines remaining: 177 Scanlines remaining: 176 Scanlines remaining: 175 Scanlines remaining: 174 Scanlines remaining: 173 Scanlines remaining: 172 Scanlines remaining: 171 Scanlines remaining: 170 Scanlines remaining: 169 Scanlines remaining: 168 Scanlines remaining: 167 Scanlines remaining: 166 Scanlines remaining: 165 Scanlines remaining: 164 Scanlines remaining: 163 Scanlines remaining: 162 Scanlines remaining: 161 Scanlines remaining: 160 Scanlines remaining: 159 Scanlines remaining: 158 Scanlines remaining: 157 Scanlines remaining: 156 Scanlines remaining: 155 Scanlines remaining: 154 Scanlines remaining: 153 Scanlines remaining: 152 Scanlines remaining: 151 Scanlines remaining: 150 Scanlines remaining: 149 Scanlines remaining: 148 Scanlines remaining: 147 Scanlines remaining: 146 Scanlines remaining: 145 Scanlines remaining: 144 Scanlines remaining: 143 Scanlines remaining: 142 Scanlines remaining: 141 Scanlines remaining: 140 Scanlines remaining: 139 Scanlines remaining: 138 Scanlines remaining: 137 Scanlines remaining: 136 Scanlines remaining: 135 Scanlines remaining: 134 Scanlines remaining: 133 Scanlines remaining: 132 Scanlines remaining: 131 Scanlines remaining: 130 Scanlines remaining: 129 Scanlines remaining: 128 Scanlines remaining: 127 Scanlines remaining: 126 Scanlines remaining: 125 Scanlines remaining: 124 Scanlines remaining: 123 Scanlines remaining: 122 Scanlines remaining: 121 

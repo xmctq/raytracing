@@ -5,7 +5,7 @@ use crate::core::{common, vec3::Vec3};
 // Type alias
 pub type Color = Vec3;
  
-pub fn write_color(out: &mut impl Write, pixel_color: Color, samples_per_pixel: i32) {
+pub fn write_color(out: &mut impl Write, pixel_color: Color, samples_per_pixel: i32, brightness: f64) {
     let mut r = pixel_color.x();
     let mut g = pixel_color.y();
     let mut b = pixel_color.z();
@@ -15,6 +15,11 @@ pub fn write_color(out: &mut impl Write, pixel_color: Color, samples_per_pixel: 
     r = f64::sqrt(scale * r);
     g = f64::sqrt(scale * g);
     b = f64::sqrt(scale * b);
+
+    // Apply brightness multiplier
+    r *= brightness;
+    g *= brightness;
+    b *= brightness;
  
     // Write the translated [0, 255] value of each color component
     writeln!(
