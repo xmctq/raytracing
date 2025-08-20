@@ -1,4 +1,4 @@
-use crate::rendering::color::Color;
+use crate::rendering::{color::Color, background::Background};
 use crate::core::{vec3::{Point3, Vec3, self as vec3}, hittable::{Hittable, HitRecord}, common};
  
 #[derive(Default)]
@@ -28,7 +28,7 @@ impl Ray {
     }
 }
 
-pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32) -> Color {
+pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32, background: &Background) -> Color {
     // If we've exceeded the ray bounce limit, no more light is gathered
     if depth <= 0 {
         return Color::new(0.0, 0.0, 0.0);
@@ -46,12 +46,10 @@ pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32) -> Color {
         let mut attenuation = Color::default();
         let mut scattered = Ray::default();
         if material.scatter(r, &rec, &mut attenuation, &mut scattered) {
-            return emitted + attenuation * ray_color(&scattered, world, depth - 1);
+            return emitted + attenuation * ray_color(&scattered, world, depth - 1, background);
         }
         return emitted; // If it doesn't scatter, just return emitted light
     }
-    // Gradient background
-    let unit_direction = vec3::unit_vector(r.direction());
-    let t = 0.5 * (unit_direction.y() + 1.0); // Linear equation to map y from [-1, 1] to [0, 1]
-    (1.0 - t) * Color::new(1.0, 1.0, 1.0) + t * Color::new(0.5, 0.7, 1.0)
+    // Use configurable background
+    background.get_color(r.direction())
 }

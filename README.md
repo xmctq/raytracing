@@ -1,6 +1,43 @@
 # Ray Tracer Documentation
 
-A Rust-based ray tracer capable of rendering various 3D geometric objects with realistic lighting and camera controls.
+A Rust-based ray tracer capable of rendering various 3D geometric objects with realistic lighting and camera controls. The purpose of this project is to renders 3D scenes with realistic lighting, reflections, and materials by tracing light rays pixel by pixel.
+
+## Table of Contents
+
+- [Resources](#resources)
+- [Features](#features)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Building and Running](#building-and-running)
+- [Quick Start Tutorial](#quick-start-tutorial)
+- [Project Structure](#project-structure)
+- [Understanding the Coordinate System](#understanding-the-coordinate-system)
+- [Creating Objects](#creating-objects)
+  - [Sphere](#sphere)
+  - [Cube](#cube)
+  - [Flat Plane](#flat-plane)
+  - [Cylinder](#cylinder)
+- [Background and Lighting System](#background-and-lighting-system)
+  - [Preset Backgrounds](#preset-backgrounds-ready-made)
+  - [Custom Backgrounds](#custom-gradient-background)
+  - [Lighting Control](#how-background-affects-lighting)
+- [Camera System](#camera-system)
+  - [Scene-Based Camera Configuration](#scene-based-camera-configuration)
+  - [Predefined Camera Views](#predefined-camera-views-scenes-1--2)
+  - [Custom Camera Configuration](#custom-camera-configuration-scenes-3--4)
+  - [Camera Parameters Explained](#camera-parameters-explained)
+- [Scene Configuration](#scene-configuration)
+- [Adding Objects to a Scene](#adding-objects-to-a-scene)
+- [Render Settings](#render-settings)
+- [Material Types](#material-types)
+  - [Lambertian (Matte)](#lambertian-matte)
+  - [Metal (Reflective)](#metal-reflective)
+  - [Dielectric (Glass/Transparent)](#dielectric-glasstransparent)
+  - [Emissive (Light Source)](#emissive-light-source)
+- [Performance Tips](#performance-tips)
+- [Troubleshooting](#troubleshooting)
+
+---
 
 ## Resources
 
@@ -37,6 +74,68 @@ cargo run > output.ppm
 
 # View the generated image
 # Open output.ppm in any image viewer that supports PPM format
+```
+
+## Quick Start Tutorial
+
+### Your First Render (5 minutes)
+
+1. **Clone and build the project:**
+   ```bash
+   git clone [your-repo-url]
+   cd rt
+   cargo build --release
+   ```
+
+2. **Render Scene 1 (simple sphere):**
+   ```bash
+   # Fast test render (30 seconds)
+   cargo run > test.ppm
+   
+   # Check that scene1 is selected in main.rs:
+   # let (world, background, cam, brightness) = scene1(ASPECT_RATIO);
+   ```
+
+3. **View your first image:**
+   - Open `test.ppm` in an image viewer
+   - You should see a red reflective sphere on a gray ground
+
+4. **Try different scenes:**
+   ```rust
+   // In main.rs, line 35, change to:
+   let (world, background, cam, brightness) = scene2(ASPECT_RATIO);  // Red cube
+   let (world, background, cam, brightness) = scene3(ASPECT_RATIO);  // All objects
+   let (world, background, cam, brightness) = scene4(ASPECT_RATIO);  // Dramatic angle
+   ```
+
+5. **Adjust quality vs speed:**
+   ```rust
+   // In main.rs, uncomment the TESTING SETTINGS for faster renders:
+   const ASPECT_RATIO: f64 = 16.0 / 9.0;
+   const IMAGE_WIDTH: i32 = 400;  // Smaller = faster
+   const SAMPLES_PER_PIXEL: i32 = 50;  // Lower = faster, more noise
+   const MAX_DEPTH: i32 = 10;  // Lower = faster, less reflection
+   ```
+
+6. **Make your first camera change:**
+   ```rust
+   // In scenes/scene1.rs, change line 16:
+   let camera_view = "top".to_string();  // Bird's eye view
+   // Then: cargo run > top_view.ppm
+   ```
+
+**Congratulations!** You've successfully rendered your first ray-traced images. Now explore the sections below for detailed customization.
+
+---
+
+## Coordinate System
+
+Uses right-handed 3D coordinates: **Origin (0,0,0)** at center, **Y=0** is ground level, **1 unit ≈ 1 meter**.
+
+```rust
+// Typical positions
+Sphere::new(Point3::new(0.0, 1.0, 0.0), 1.0, material);  // On ground
+Point3::new(3.0, 2.0, 3.0);  // Camera position
 ```
 
 ## Creating Objects
@@ -138,70 +237,176 @@ let cylinder_y = Cylinder::new_y_axis(
 );
 ```
 
-## Controlling Brightness
+## Background and Lighting System
 
-Brightness is controlled globally in the main rendering loop. Modify the `BRIGHTNESS` constant in `main.rs`:
+Backgrounds affect both the visual appearance when rays don't hit objects and the overall lighting of the scene. The ray tracer supports two types of backgrounds:
+
+### Preset Backgrounds (Ready-Made)
+Use these convenient preset backgrounds for quick setup:
 
 ```rust
-// In main.rs
-const BRIGHTNESS: f64 = 1.0;  // Default brightness
-const BRIGHTNESS: f64 = 0.5;  // Dimmer (50% brightness)  
-const BRIGHTNESS: f64 = 1.5;  // Brighter (150% brightness)
+use crate::rendering::background::Background;
+
+// Bright natural sky (light blue to white gradient)
+let background = Background::default_bright();
+// Equivalent to: Background::new(Color::new(0.5, 0.7, 1.0), Color::new(1.0, 1.0, 1.0), 1.0)
+
+// Dark dramatic atmosphere (dark blue/gray gradient) 
+let background = Background::default_dark();
+// Equivalent to: Background::new(Color::new(0.1, 0.1, 0.2), Color::new(0.2, 0.2, 0.2), 0.3)
 ```
 
-You can also create emissive (light-emitting) objects for additional lighting:
+### Custom Gradient Background
+Creates a natural sky-like gradient that transitions from one color at the horizon to another at the zenith:
 
 ```rust
-use crate::shapes::material::Emissive;
+use crate::rendering::background::Background;
+use crate::rendering::color::Color;
 
-// Create a bright light source
-let light_material = Rc::new(Emissive::new(
-    Color::new(1.0, 1.0, 1.0),  // White light
-    3.0                         // Light intensity
-));
-let light_sphere = Sphere::new(Point3::new(0.0, 4.0, 2.0), 0.5, light_material);
-```
-
-## Camera Position and Angle
-
-### Using Predefined Camera Views
-The easiest way to control camera position is using the predefined views in `main.rs`:
-
-```rust
-// In main.rs, change the camera view:
-let cam = get_camera_view("front", ASPECT_RATIO);   // Front view
-let cam = get_camera_view("back", ASPECT_RATIO);    // Back view  
-let cam = get_camera_view("left", ASPECT_RATIO);    // Left side view
-let cam = get_camera_view("right", ASPECT_RATIO);   // Right side view
-let cam = get_camera_view("top", ASPECT_RATIO);     // Top-down view
-let cam = get_camera_view("bottom", ASPECT_RATIO);  // Bottom-up view
-
-// Diagonal views
-let cam = get_camera_view("front-left", ASPECT_RATIO);
-let cam = get_camera_view("front-right", ASPECT_RATIO);  
-let cam = get_camera_view("back-left", ASPECT_RATIO);
-let cam = get_camera_view("back-right", ASPECT_RATIO);
-```
-
-### Custom Camera Configuration
-For full control, create a custom camera:
-
-```rust
-use crate::rendering::camera::Camera;
-
-// Custom camera setup
-let lookfrom = Point3::new(3.0, 3.0, 3.0);  // Camera position
-let lookat = Point3::new(0.0, 1.0, 0.0);    // Point camera looks at
-let vup = Vec3::new(0.0, 1.0, 0.0);         // Camera up direction
-let vfov = 45.0;                            // Vertical field of view (degrees)
-let aperture = 0.1;                         // Depth of field blur
-let focus_dist = 10.0;                      // Focus distance
-
-let cam = Camera::new(
-    lookfrom, lookat, vup, 
-    vfov, ASPECT_RATIO, 
-    aperture, focus_dist
+// Natural sky gradient (used in Scene 3)
+let background = Background::new(
+    Color::new(0.3, 0.5, 0.8),  // Sky color (top)
+    Color::new(0.8, 0.9, 1.0),  // Horizon color (bottom) 
+    1.0                         // Intensity multiplier
 );
+
+// Dramatic sunset
+let sunset = Background::new(
+    Color::new(0.2, 0.1, 0.4),  // Dark purple sky
+    Color::new(1.0, 0.6, 0.2),  // Orange horizon
+    1.2                         // Higher intensity = brighter scene
+);
+```
+
+### Solid Background
+Creates a uniform background color across the entire sky:
+
+```rust
+// Dark moody background (used in Scene 4)
+let background = Background::solid_color(
+    Color::new(0.15, 0.15, 0.25),  // Dark purple-gray
+    0.3                            // Low intensity = darker scene
+);
+
+// Bright studio lighting
+let bright = Background::solid_color(
+    Color::new(1.0, 1.0, 1.0),     // Pure white
+    1.5                            // High intensity = very bright scene
+);
+```
+
+### How Background Affects Lighting
+
+The background **intensity** parameter acts as ambient lighting that affects the entire scene:
+
+- **Low intensity (0.3-0.7)**: Creates dramatic, moody lighting with strong shadows
+- **Normal intensity (1.0)**: Balanced, natural lighting  
+- **High intensity (1.2-2.0)**: Bright, well-lit scenes with softer shadows
+
+### Background in Scene Configuration
+
+Each scene defines its own background. To change it:
+
+```rust
+// In scenes/scene3.rs, modify the background:
+let background = Background::new(
+    Color::new(0.5, 0.7, 1.0),  // Change these colors
+    Color::new(1.0, 1.0, 1.0),  // for different moods
+    0.8                         // Lower for darker scene
+);
+```
+
+### Background Tips
+- **Gradient backgrounds** look more natural and provide directional lighting
+- **Solid backgrounds** create studio-like, controlled lighting
+- **Darker backgrounds** make reflective materials more prominent
+- **Brighter backgrounds** act as soft, even lighting sources
+- The background is what you see when rays don't hit any objects
+
+## Camera System
+
+The ray tracer supports both predefined camera views and fully custom camera configurations. All scenes now return a Camera object, allowing for flexible camera setups.
+
+### Scene-Based Camera Configuration
+Each scene can define its own camera setup. Scenes 1 & 2 use predefined views, while Scenes 3 & 4 use custom cameras:
+
+```rust
+// In main.rs, switch between scenes:
+let (world, background, cam, brightness) = scene1(ASPECT_RATIO);  // Preset camera
+let (world, background, cam, brightness) = scene2(ASPECT_RATIO);  // Preset camera  
+let (world, background, cam, brightness) = scene3(ASPECT_RATIO);  // Custom camera
+let (world, background, cam, brightness) = scene4(ASPECT_RATIO);  // Custom camera
+```
+
+### Predefined Camera Views (Scenes 1 & 2)
+For scenes using preset views, modify the scene file to change camera position:
+
+```rust
+// In scenes/scene1.rs or scene2.rs:
+let camera_view = "front-right".to_string();  // Change this line
+let camera_zoom = 3.0;                        // Adjust zoom level
+
+// Available preset views:
+"front", "back", "left", "right", "top", "bottom"
+"front-left", "front-right", "back-left", "back-right"
+```
+
+### Custom Camera Configuration (Scenes 3 & 4)
+For complete control, scenes can define custom cameras directly. Each parameter significantly affects how the scene appears:
+
+```rust
+// In scenes/scene3.rs or scene4.rs:
+let lookfrom = Point3::new(-1.0, 2.5, 6.0); // Camera position
+let lookat = Point3::new(0.0, 0.8, 0.2);    // Point camera looks at
+let vup = Vec3::new(0.0, 1.0, 0.0);         // Camera up direction
+let vfov = 35.0;                             // Vertical field of view (degrees)
+let aperture = 0.0;                          // Depth of field blur (0.0 = sharp)
+let focus_dist = (lookfrom - lookat).length(); // Auto-calculate focus distance
+
+let camera = Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, focus_dist);
+```
+
+#### Camera Parameters
+- **`lookfrom`**: Camera position (`Point3::new(3.0, 2.0, 3.0)`)
+- **`lookat`**: Target point (`Point3::new(0.0, 0.0, 0.0)`)  
+- **`vup`**: Up direction (`Vec3::new(0.0, 1.0, 0.0)`)
+- **`vfov`**: Field of view in degrees (`45.0` = normal, `25.0` = zoomed, `80.0` = wide)
+- **`aperture`**: Depth of field (`0.0` = sharp, `0.3` = blurred background)
+- **`focus_dist`**: Focus distance (`(lookfrom - lookat).length()` = auto)
+
+### Creating Your Own Scene with Custom Camera
+To create a new scene with a custom camera:
+
+```rust
+// In scenes/your_scene.rs:
+use crate::core::{hittable::HittableList, vec3::{Point3, Vec3}};
+use crate::rendering::{camera::Camera, background::Background, color::Color};
+
+pub fn create(aspect_ratio: f64) -> (HittableList, Background, Camera, f64) {
+    let mut world = HittableList::new();
+    
+    // Add your objects to the world...
+    
+    // Configure background
+    let background = Background::new(
+        Color::new(0.5, 0.7, 1.0),  // Sky color
+        Color::new(1.0, 1.0, 1.0),  // Horizon color
+        1.0                         // Intensity
+    );
+    
+    // Custom camera setup
+    let lookfrom = Point3::new(3.0, 3.0, 3.0);
+    let lookat = Point3::new(0.0, 0.0, 0.0);
+    let vup = Vec3::new(0.0, 1.0, 0.0);
+    let vfov = 45.0;
+    let aperture = 0.1;
+    let focus_dist = 10.0;
+    
+    let camera = Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, focus_dist);
+    let brightness = 1.0;
+    
+    (world, background, camera, brightness)
+}
 ```
 
 ### Camera Parameters Explained
@@ -214,32 +419,62 @@ let cam = Camera::new(
 
 ## Scene Configuration
 
-Modify scenes by editing the scene functions in `scenes.rs`. The main rendering uses:
+Each scene is defined in its own file in the `scenes/` directory and returns a complete scene configuration including world objects, background, camera, and brightness settings.
 
 ```rust
 // In main.rs, choose your scene:
-let world = scene1();    // Single sphere
-let world = scene2();    // Plane and cube  
-let world = scene3();    // All objects together
-let world = scene4();    // Same as scene3, different camera angle
+let (world, background, cam, brightness) = scene1(ASPECT_RATIO);  // Single sphere with preset camera
+let (world, background, cam, brightness) = scene2(ASPECT_RATIO);  // Plane and cube with preset camera  
+let (world, background, cam, brightness) = scene3(ASPECT_RATIO);  // All objects with custom camera
+let (world, background, cam, brightness) = scene4(ASPECT_RATIO);  // Same objects, different custom camera
 ```
+
+### Scene Descriptions
+- **Scene 1**: Single reflective sphere with ground plane (front-right preset view)
+- **Scene 2**: Red cube on ground plane (front-right preset view)
+- **Scene 3**: All objects (cube, cylinder, sphere, plane) with custom elevated camera
+- **Scene 4**: Same objects as Scene 3 with dramatic low-angle custom camera
 
 ## Adding Objects to a Scene
 
 ```rust
-// In scenes.rs, add objects to a scene function:
-pub fn custom_scene() -> HittableList {
+// Create a new scene file in scenes/your_scene.rs:
+use crate::core::{hittable::HittableList, vec3::{Point3, Vec3}};
+use crate::rendering::{camera::{Camera, get_camera_view}, background::Background, color::Color};
+use crate::shapes::sphere::Sphere;
+use crate::shapes::material::Lambertian;
+use std::rc::Rc;
+
+pub fn create(aspect_ratio: f64) -> (HittableList, Background, Camera, f64) {
     let mut world = HittableList::new();
     
     // Add your objects
-    world.add(Box::new(your_sphere));
-    world.add(Box::new(your_cube));
-    world.add(Box::new(your_plane)); 
-    world.add(Box::new(your_cylinder));
+    let material = Rc::new(Lambertian::new(Color::new(0.7, 0.3, 0.3)));
+    world.add(Box::new(Sphere::new(Point3::new(0.0, 0.0, 0.0), 1.0, material)));
     
-    world
+    // Configure scene
+    let background = Background::new(Color::new(0.5, 0.7, 1.0), Color::new(1.0, 1.0, 1.0), 1.0);
+    
+    // Option 1: Use preset camera
+    let camera = get_camera_view("front", aspect_ratio, 1.0);
+    
+    // Option 2: Use custom camera (uncomment to use)
+    // let camera = Camera::new(
+    //     Point3::new(3.0, 3.0, 3.0),  // lookfrom
+    //     Point3::new(0.0, 0.0, 0.0),  // lookat
+    //     Vec3::new(0.0, 1.0, 0.0),    // vup
+    //     45.0,                        // vfov
+    //     aspect_ratio,                // aspect_ratio
+    //     0.0,                         // aperture
+    //     10.0                         // focus_dist
+    // );
+    
+    let brightness = 1.0;
+    (world, background, camera, brightness)
 }
 ```
+
+Then add your scene to `scenes/mod.rs` and call it from `main.rs`.
 
 ## Render Settings
 
@@ -296,7 +531,7 @@ let light = Rc::new(Emissive::new(
 
 ## Troubleshooting
 
-- **Black Image**: Check camera position and scene lighting
+- **Black Image**: Check camera position, scene lighting, and shape size
 - **Slow Rendering**: Reduce SAMPLES_PER_PIXEL and MAX_DEPTH
 - **Blurry Image**: Reduce camera aperture value  
 - **Objects Missing**: Verify object positions relative to camera

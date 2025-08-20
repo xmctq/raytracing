@@ -64,7 +64,7 @@ impl Camera {
 pub fn get_camera_view(view_type: &str, aspect_ratio: f64, zoom: f64) -> Camera {
     let dist_to_focus = 10.0;
     let aperture = 0.1;
-    let base_vfov = 20.0; // Base field of view (normal zoom)
+    let base_vfov = 45.0; // Base field of view (normal zoom)
     let vfov = base_vfov / zoom; // zoom > 1.0 = zoom out, zoom < 1.0 = zoom in
 
     match view_type {
@@ -81,50 +81,50 @@ pub fn get_camera_view(view_type: &str, aspect_ratio: f64, zoom: f64) -> Camera 
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "left" => {
-            let lookfrom = Point3::new(-8.0, 3.0, 0.0);
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(-8.0, 0.5, 0.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "right" => {
-            let lookfrom = Point3::new(8.0, 3.0, 0.0);
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(8.0, 0.5, 0.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "front" => {
-            let lookfrom = Point3::new(0.0, 3.0, 8.0);
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(0.0, 0.5, 8.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "back" => {
-            let lookfrom = Point3::new(0.0, 3.0, -8.0);
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(0.0, 0.5, -8.0);
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "front-left" => {
-            let lookfrom = Point3::new(-5.66, 3.0, 5.66); // 45 degrees between front and left
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(-5.66, 0.5, 5.66); // 45 degrees between front and left
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "front-right" => {
-            let lookfrom = Point3::new(5.66, 3.0, 5.66); // 45 degrees between front and right
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(5.66, 0.5, 5.66); // 45 degrees between front and right
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "back-left" => {
-            let lookfrom = Point3::new(-5.66, 3.0, -5.66); // 45 degrees between back and left
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(-5.66, 0.5, -5.66); // 45 degrees between back and left
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
         "back-right" => {
-            let lookfrom = Point3::new(5.66, 3.0, -5.66); // 45 degrees between back and right
-            let lookat = Point3::new(0.0, 1.0, 0.0);
+            let lookfrom = Point3::new(5.66, 0.5, -5.66); // 45 degrees between back and right
+            let lookat = Point3::new(0.0, 0.0, 0.0);
             let vup = Point3::new(0.0, 1.0, 0.0);
             Camera::new(lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus)
         },
