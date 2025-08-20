@@ -32,7 +32,7 @@ fn main() {
     // const MAX_DEPTH: i32 = 10; // Deep reflection/refraction bounces
 
     // Get scene configuration (world, background, camera, brightness)
-    let (world, background, cam, brightness) = test_cylinder_shadow(ASPECT_RATIO);
+    let (world, background, cam, brightness) = scene4(ASPECT_RATIO);
 
     // Render
     print!("P3\n{} {}\n255\n", IMAGE_WIDTH, IMAGE_HEIGHT);
