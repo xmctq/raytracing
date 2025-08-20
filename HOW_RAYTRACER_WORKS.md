@@ -280,7 +280,7 @@ For a 800×600 image with 500 samples and 50 max depth:
 
 ## 🎨 Why This Creates Realistic Images
 
-Your raytracer **simulates actual physics:**
+The raytracer **simulates actual physics:**
 
 1. **Light sources** emit photons (rays)
 2. **Photons bounce** off surfaces according to material properties
@@ -314,15 +314,3 @@ src/
     ├── scene3.rs       # Complex scenes
     └── dev_scenes.rs   # Test scenes
 ```
-
-## 🚀 Next Steps
-
-Want to extend your raytracer? Try adding:
-
-- **More shapes**: Torus, cone, triangle meshes
-- **Advanced materials**: Subsurface scattering, volumetrics  
-- **Optimizations**: BVH acceleration, parallel processing
-- **Effects**: Motion blur, depth of field, caustics
-- **Formats**: Output PNG/JPEG instead of PPM
-
-Your raytracer is a solid foundation for exploring computer graphics! 🎨✨
