@@ -20,7 +20,7 @@ A Rust-based ray tracer capable of rendering various 3D geometric objects with r
 - [Background and Lighting System](#background-and-lighting-system)
   - [Preset Backgrounds](#preset-backgrounds-ready-made)
   - [Custom Backgrounds](#custom-gradient-background)
-  - [Lighting Control](#how-background-affects-lighting)
+  - [Light Management](#light-management)
 - [Camera System](#camera-system)
   - [Scene-Based Camera Configuration](#scene-based-camera-configuration)
   - [Predefined Camera Views](#predefined-camera-views-scenes-1--2)
@@ -295,13 +295,17 @@ let bright = Background::solid_color(
 );
 ```
 
-### How Background Affects Lighting
+### Light Management
 
-The background **intensity** parameter acts as ambient lighting that affects the entire scene:
+The lighting system provides flexible control over scene illumination through multiple parameters:
+
+**Background Intensity**: The background **intensity** parameter acts as ambient lighting that affects the entire scene:
 
 - **Low intensity (0.3-0.7)**: Creates dramatic, moody lighting with strong shadows
 - **Normal intensity (1.0)**: Balanced, natural lighting  
 - **High intensity (1.2-2.0)**: Bright, well-lit scenes with softer shadows
+
+**Direct Brightness Control**: You can also adjust brightness directly through the scene's brightness parameter, independent of background changes. This allows fine-tuning of overall scene illumination without modifying the background appearance. 
 
 ### Background in Scene Configuration
 
@@ -531,7 +535,7 @@ let light = Rc::new(Emissive::new(
 
 ## Troubleshooting
 
-- **Black Image**: Check camera position, scene lighting, and shape size
+- **Black Image**: Check camera position, scene lighting, and shape size (it might be blocking the camera)
 - **Slow Rendering**: Reduce SAMPLES_PER_PIXEL and MAX_DEPTH
 - **Blurry Image**: Reduce camera aperture value  
 - **Objects Missing**: Verify object positions relative to camera
