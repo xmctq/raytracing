@@ -1,4 +1,4 @@
-# How Your Raytracer Works: Complete Step-by-Step Guide
+# How My Raytracer Works: Complete Step-by-Step Guide
 
 ## 🎯 Overview
 
