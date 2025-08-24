@@ -44,10 +44,10 @@ pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32, background: &Backgro
 
         // If ray hits an object, get the material and calculate emitted light and scattered light
         let material = rec.mat.as_ref().unwrap();
-        let emitted = material.emitted();
+        let emitted = material.emitted(); // Emitted light from the material (for light sources)
         
-        let mut attenuation = Color::default();
-        let mut scattered = Ray::default();
+        let mut attenuation = Color::default(); // How much the material absorbs/reflects light
+        let mut scattered = Ray::default(); // Represent the scattered/reflected ray
 
         // If the material scatters the ray, recursively call ray_color to get the color from the scattered ray
         if material.scatter(r, &rec, &mut attenuation, &mut scattered) {
