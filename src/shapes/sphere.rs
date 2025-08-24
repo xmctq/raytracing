@@ -37,7 +37,7 @@ impl Hittable for Sphere {
         let half_b = vec3::dot(oc, r.direction());  // b = oc·d (using half_b optimization)
         let c = oc.length_squared() - self.radius * self.radius;  // c = |oc|² - r²
         
-        // Discriminant determines if ray hits sphere (≥0 = hit, <0 = miss)
+        // Discriminant determines if ray hits sphere (>0 = hit, <0 = miss, =0 barely hits)
         let discriminant = half_b * half_b - a * c;
         if discriminant < 0.0 {
             return false;

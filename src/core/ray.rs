@@ -3,8 +3,8 @@ use crate::core::{vec3::{Point3, Vec3, self as vec3}, hittable::{Hittable, HitRe
  
 #[derive(Default)]
 pub struct Ray {
-    org: Point3,
-    dir: Vec3,
+    org: Point3, // Start point (origin)
+    dir: Vec3, // Direction vector
 }
  
 impl Ray {
@@ -24,6 +24,7 @@ impl Ray {
     }
  
     pub fn at(&self, t: f64) -> Point3 {
+        // A ray is a mathematical line starting from the camera, going through a pixel into the 3D world
         self.org + t * self.dir
     }
 }
@@ -34,22 +35,27 @@ pub fn ray_color(r: &Ray, world: &dyn Hittable, depth: i32, background: &Backgro
         return Color::new(0.0, 0.0, 0.0);
     }
 
+    // Record for hit information
     let mut rec = HitRecord::new();
 
+    // Tests if ray hits any object in the world
     // The 0.001 fix an issue - Shadow acne happens because when a reflected ray starts exactly on the surface of an object, floating-point errors can make it think it immediately hits the same surface again. This causes tiny dark artifacts ("acne") in the shadows.
     if world.hit(r, 0.001, common::INFINITY, &mut rec) {
+
+        // If ray hits an object, get the material and calculate emitted light and scattered light
         let material = rec.mat.as_ref().unwrap();
-        
-        // Check if material emits light
         let emitted = material.emitted();
         
         let mut attenuation = Color::default();
         let mut scattered = Ray::default();
+
+        // If the material scatters the ray, recursively call ray_color to get the color from the scattered ray
         if material.scatter(r, &rec, &mut attenuation, &mut scattered) {
+            // Recursive call: Traces the scattered ray (depth - 1)
             return emitted + attenuation * ray_color(&scattered, world, depth - 1, background);
         }
         return emitted; // If it doesn't scatter, just return emitted light
     }
-    // Use configurable background
+    // Sky color when ray hits nothing
     background.get_color(r.direction())
 }

@@ -41,7 +41,7 @@ impl Hittable for Cube {
         let mut hit_normal = Vec3::new(0.0, 0.0, 0.0);  // Normal at hit point
         let mut is_front_face = true;  // Whether ray hits front face
         
-        // Test each axis (x=0, y=1, z=2) for slab intersection
+        // Test each axis (x=0, y=1, z=2) for slab intersection - A cube is 3 pairs of parallel planes (slabs). The ray must be inside all 3 slabs simultaneously to hit the cube.
         for axis in 0..3 {
             // Get ray and cube components for this axis
             let origin_component = r.orgin()[axis];
